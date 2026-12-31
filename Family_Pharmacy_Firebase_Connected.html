@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Family pharmacy Dailly Report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#eef3fb,#f8faff);color:#172033;font:15px system-ui,Arial}header{background:#124fa8;color:white;padding:20px 16px}.top-login{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.top-login button{min-width:135px;padding:12px 16px;border-radius:12px;font-size:14px}.top-login .admin-top{background:#fff;color:#124fa8;box-shadow:0 4px 0 #c6d9f5}.top-login .employee-top{background:#0c3470;color:#fff;border:1px solid #8bb8f0;box-shadow:0 4px 0 #082653}main{max-width:900px;margin:auto;padding:14px}.tabs{display:flex;gap:7px;overflow:auto;margin-bottom:12px}.tab,button{border:0;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s;}.tab{background:linear-gradient(145deg,#ffffff,#e9eff8);color:#26364e;border:1px solid #d5deeb;white-space:nowrap;box-shadow:0 4px 0 #cbd5e3,0 7px 14px #18345a18;transform:translateY(0);transition:transform .15s,box-shadow .15s}.tab:active{transform:translateY(3px);box-shadow:0 1px 0 #cbd5e3,0 3px 7px #18345a18}.tab.on{background:linear-gradient(145deg,#eaf3ff,#cfe2ff);color:#1457b5;box-shadow:0 4px 0 #9bbce9,0 8px 16px #1769df20}.panel,.stat{background:linear-gradient(150deg,#ffffff 0%,#f8faff 100%);border:1px solid #e1e7ef;border-radius:15px;padding:14px;margin:10px 0;box-shadow:0 5px 0 #dce4ef,0 10px 22px #1c355515;}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat small{color:#68778c}.stat strong{display:block;font-size:20px;margin-top:4px}.green{color:#12805c}.red{color:#bd3547}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-size:12px;font-weight:700;color:#526075;display:block;margin-bottom:4px}input,select{width:100%;padding:11px;border:1px solid #d5deea;border-radius:9px;font:inherit;background:linear-gradient(180deg,#f7f9fc,#fff);box-shadow:inset 0 2px 4px #1c35550c,0 2px 4px #1c355508}button.primary{background:linear-gradient(145deg,#3688f4,#1055bd);color:#fff;box-shadow:0 4px 0 #0c438f,0 8px 14px #1769df35}button.light{background:linear-gradient(145deg,#ffffff,#e5ebf4);color:#24354e;box-shadow:0 3px 0 #cbd5e1,0 6px 12px #1b355015}button:active{transform:translateY(3px);box-shadow:0 1px 0 #b9c5d4}.wide{grid-column:1/-1}.muted{color:#68778c;font-size:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #e7ebf1;white-space:nowrap}th{font-size:11px;color:#68778c}.hidden{display:none}.warn{background:#fff7df;border:1px solid #efdda5;padding:10px;border-radius:9px;font-size:12px;color:#765b10}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}.wide{grid-column:auto}}
+
+/* 3D entry-type picker */
+.type-picker{position:relative;width:100%;z-index:5}.type-picker-trigger{width:100%;min-height:48px;text-align:left;padding:12px 42px 12px 14px;border:1px solid #c9d8ec;border-radius:13px;background:linear-gradient(145deg,#ffffff,#dfeafb);color:#1d3558;font:700 15px system-ui;box-shadow:0 5px 0 #b7c9e1,0 9px 16px #18345a20,inset 0 1px 0 #fff;position:relative}.type-picker-trigger:after{content:'⌄';position:absolute;right:15px;top:8px;font-size:24px;color:#2364b5}.type-picker-menu{display:none;position:absolute;left:0;right:0;top:calc(100% + 10px);padding:9px;border-radius:17px;background:linear-gradient(145deg,#fdfefe,#e4ecf8);border:1px solid #cbd8e9;box-shadow:0 8px 0 #b8c8dc,0 16px 28px #102d542e;z-index:50}.type-picker.open .type-picker-menu{display:grid;gap:8px}.type-picker-option{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:13px 12px;border-radius:12px;border:1px solid #d3deed;background:linear-gradient(145deg,#fff,#e8eff9);color:#243650;font:650 14px system-ui;box-shadow:0 4px 0 #c5d2e3,0 6px 10px #18345a14;min-height:48px}.type-picker-option:active{transform:translateY(3px);box-shadow:0 1px 0 #c5d2e3}.type-picker-option.selected{background:linear-gradient(145deg,#e4f0ff,#c8defc);border-color:#8eb6eb;color:#104f9e;box-shadow:0 4px 0 #91b3df,0 7px 12px #1769df22}.type-picker-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(145deg,#fff,#dce7f5);box-shadow:0 2px 0 #bfccdc,0 3px 6px #18345a18;font-size:17px;flex:none}
+
+#employees .panel h3{color:#173b68}#employees .staff-card{border:1px solid #d9e4f2;border-radius:13px;padding:14px;background:#f8fbff;margin-top:12px}#employees .staff-status{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;background:#e8f7ef;color:#16734d;font-size:12px;font-weight:700}#employees .staff-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#20a36b}#employees .staff-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}#employees .staff-toolbar h3{margin:0}#employees table tbody tr:nth-child(even){background:#f7faff}#employees .history-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}#employees .history-summary>div{padding:10px;border:1px solid #e0e8f2;border-radius:10px;background:#fff}#employees .history-summary strong{display:block;font-size:18px;color:#174d8b}@media(max-width:600px){#employees .history-summary{grid-template-columns:1fr 1fr}}
+
+/* Separate employee login, history and admin management pages. */
+</style></head><body>
+<header><h2 style="margin:0">Daily Expanse payments to companies</h2><div style="font-size:13px;opacity:.9">Cash received, expenses and payments · PKR</div><div id="cloudStatus" style="font-size:12px;margin-top:7px">Cloud: connecting…</div><div class="top-login"><button type="button" class="admin-top" id="topAdminLogin">🔐 Admin Management</button><button type="button" class="employee-top" id="topEmployeeLogin">👤 Employee Login</button></div></header>
+<main>
+<nav class="tabs"><button class="tab on" data-page="dash">Dashboard</button><button class="tab" data-page="entry">Add entry</button><button class="tab" data-page="history">History</button><button class="tab" data-page="reports">Daily / Monthly reports</button><button class="tab" data-page="laborAdd">Add Labor Room Medicine</button><button class="tab" data-page="laborReport">Labor Room Report</button><button class="tab" data-page="laborReceive">Receive Payment</button><button class="tab" data-page="employeeLogin">Employee Login</button><button class="tab" data-page="employees">Employee History</button></nav>
+<section id="dash">
+ <div class="grid">
+  <div class="stat"><small>Total Cash balance</small><strong class="green" id="balance">Rs 0</strong></div>
+  <div class="stat"><small>EasyPaisa balance</small><strong class="green" id="epReceived">Rs 0</strong></div>
+  <div class="stat"><small>Total cash given</small><strong id="handed">Rs 0</strong></div>
+  <div class="stat"><small>Total payments / spending</small><strong id="spent">Rs 0</strong></div>
+  <div class="stat"><small>Daily purchase Medicence</small><strong id="dailyPurchase">Rs 0</strong></div>
+  <div class="stat"><small>Monthly purchase</small><strong id="monthlyPurchase">Rs 0</strong></div>
+  <div class="stat"><small>Today's spending</small><strong id="todaySpend">Rs 0</strong></div>
+  <div class="stat"><small>This month's spending</small><strong id="monthSpend">Rs 0</strong></div>
+ </div>
+ <div class="panel"><h3 style="margin-top:0">Payments by method</h3><div class="grid"><div class="stat"><small>Cash</small><strong id="cashPaid">Rs 0</strong></div><div class="stat"><small>Bank</small><strong id="bankPaid">Rs 0</strong></div><div class="stat"><small>EasyPaisa sent</small><strong id="epPaid">Rs 0</strong></div></div></div>
+ <div class="panel"><h3 style="margin-top:0">Recent entries</h3><div class="tablewrap" id="recent"></div></div>
+</section>
+<section id="entry" class="hidden">
+ <div class="panel"><h3 style="margin-top:0">Add a cash entry</h3>
+ <form id="form"><div class="fields">
+  <input id="date" type="hidden">
+  <div><label>Entry type</label><select id="type"><option value="hand">Cash given (+)</option><option value="ownerpay">Payment / Bill (−)</option><option value="drink">Daily purchase</option><option value="return">Cash returned by owner (+)</option><option value="epin">EasyPaisa received (+)</option></select></div>
+  <div><label>Sale Amount (PKR)</label><input id="amount" type="number" min=".01" step=".01" required placeholder="Enter sale amount"></div>
+  <div><label>Payment method</label><select id="method"><option value="Cash">Cash</option><option value="Bank">Bank</option><option value="EasyPaisa">EasyPaisa</option></select></div>
+  <div><label>Supplier name</label><input id="supplier" type="text" placeholder="Enter supplier name" autocomplete="organization"></div>
+ </div><div class="actions"><button class="primary">Save entry</button><button class="light" type="reset">Clear</button></div></form>
+ <p class="muted">Made By Pharmacy Assistance Noor</p>
+ </div>
+</section>
+<section id="history" class="hidden"><div class="panel"><h3 style="margin-top:0">All entries</h3><div class="fields"><div><label>Month filter</label><input id="hm" type="month"></div><div><label>Entry filter</label><select id="ht"><option value="all">All entries</option><option value="hand">Cash handed</option><option value="ownerpay">Owner payment</option><option value="drink">Daily purchase</option><option value="return">Cash returned</option><option value="epin">EasyPaisa received</option></select></div></div><div class="tablewrap" id="all" style="margin-top:12px"></div><button class="light" id="csv" style="margin-top:12px">Export CSV</button></div></section>
+<section id="reports" class="hidden"><div class="panel"><h3 style="margin-top:0">Reports</h3><div class="fields"><div><label>Report period</label><select id="period"><option value="day">Daily</option><option value="month">Monthly</option></select></div><div><label>Select date / month</label><input id="pick" type="date"></div></div><div class="grid" style="margin-top:12px"><div class="stat"><small>Cash handed to owner</small><strong id="rh">Rs 0</strong></div><div class="stat"><small>Owner payments</small><strong id="rp">Rs 0</strong></div><div class="stat"><small>Cash returned</small><strong id="rr">Rs 0</strong></div><div class="stat"><small>Purchase total</small><strong id="rd">Rs 0</strong></div><div class="stat"><small>Owner cash movement</small><strong id="rn">Rs 0</strong></div><div class="stat"><small>EasyPaisa received</small><strong id="repEpIn">Rs 0</strong></div><div class="stat"><small>Entries</small><strong id="rc">0</strong></div></div><h3>Report details</h3><div class="tablewrap" id="reportTable"></div><button class="light" id="reportCsv" style="margin-top:12px">Export report CSV</button></div></section>
+
+<section id="laborAdd" class="hidden">
+ <div class="panel">
+  <h3 style="margin-top:0">Labor Room Medicine Record</h3>
+  <div class="grid">
+   <div class="stat"><small>Total medicine amount</small><strong id="lrTotal">Rs 0</strong></div>
+   <div class="stat"><small>Amount received</small><strong class="green" id="lrReceived">Rs 0</strong></div>
+   <div class="stat"><small>Remaining balance</small><strong class="red" id="lrDue">Rs 0</strong></div>
+   <div class="stat"><small>Today's medicine</small><strong id="lrToday">Rs 0</strong></div>
+   <div class="stat"><small>This month's medicine</small><strong id="lrMonth">Rs 0</strong></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h3 style="margin-top:0">Add Labor Room medicine entry</h3>
+  <form id="lrForm"><div class="fields">
+   <div><label>Medicine name</label><input id="lrMedicine" required placeholder="Medicine name"></div>
+   <div><label>Quantity</label><input id="lrQty" type="number" min="0.01" step="0.01" required placeholder="e.g. 2"></div>
+   <div><label>Per unit amount (PKR)</label><input id="lrRate" type="number" min="0" step="0.01" required placeholder="Price per unit"></div>
+   <div><label>Total amount (PKR)</label><input id="lrAmount" type="number" readonly></div>
+   <div><label>Medicine taken by</label><input id="lrTaker" required placeholder="Enter taker person's name"></div>
+  </div><div class="actions"><button class="primary">Save Labor Room entry</button><button class="light" type="reset">Clear</button></div></form>
+  <p class="muted">Today's date is saved automatically and appears in the daily/monthly report. Total amount is quantity × per unit amount. Pending payments can be received from the separate Receive Payment tab.</p>
+ </div>
+
+
+
+</section>
+
+<section id="laborReport" class="hidden">
+ <div class="panel">
+  <h3 style="margin-top:0">Labor Room Daily / Monthly Report</h3>
+  <div class="fields">
+   <div><label>Report period</label><select id="lrPeriod"><option value="day">Daily</option><option value="month">Monthly</option></select></div>
+   <div><label>Select date / month</label><input id="lrPick" type="date"></div>
+  </div>
+  <div class="grid" style="margin-top:12px">
+   <div class="stat"><small>Medicine total</small><strong id="lrReportTotal">Rs 0</strong></div>
+   <div class="stat"><small>Received</small><strong id="lrReportPaid">Rs 0</strong></div>
+   <div class="stat"><small>Remaining</small><strong id="lrReportDue">Rs 0</strong></div>
+  </div>
+  <div class="tablewrap" id="lrTable" style="margin-top:12px"></div>
+  <button class="light" id="lrCsv" style="margin-top:12px">Export Labor Room CSV</button>
+ </div>
+</section>
+
+<section id="laborReceive" class="hidden">
+ <div class="panel">
+  <h3 style="margin-top:0">Receive pending Labor Room payment</h3>
+  <p class="muted">When a patient pays later, select their medicine entry and record the amount. The unpaid balance will decrease automatically.</p>
+  <form id="lrPayForm"><div class="fields">
+   <div class="wide"><label>Select pending medicine / patient</label><select id="lrPayEntry" required></select></div>
+   <div><label>Payment date</label><input id="lrPayDate" type="date" required></div>
+   <div><label>Cash received (PKR) — auto-filled from selected due</label><input id="lrPayAmount" type="number" min="0.01" step="0.01" required placeholder="e.g. 500"></div>
+   <div><label>Payment method</label><select id="lrPayMethod"><option>Cash</option><option>Bank</option><option>EasyPaisa</option></select></div>
+  </div><div class="actions"><button class="primary">Save received payment</button></div></form>
+  <h3>Payment collection history</h3><div class="tablewrap" id="lrPaymentsTable"></div>
+ </div>
+</section>
+
+
+<section id="employeeLogin" class="hidden"><div class="panel"><h3>Employee Login</h3><p class="muted">Employee apne account se login kare. Date aur time automatic save hota hai.</p><div id="employeeLoginMount"></div><div id="employeeWorkMount"></div><div id="employeeGpsMount"></div></div></section>
+<section id="adminManagement" class="hidden"><div class="panel"><h3>Admin Management</h3><p class="muted">Admin controls aur duty schedules yahan manage honge.</p><div id="adminManagementMount"></div></div></section>
+<section id="employees" class="hidden">
+ <div class="panel">
+  <h3 style="margin-top:0">Family Pharmacy — Employee History</h3>
+  <div class="grid">
+   <div class="stat"><small>GPS radius</small><strong>50 metres</strong></div>
+   <div class="stat"><small>Employees</small><strong>4</strong></div>
+   <div class="stat"><small>Location</small><strong class="green">Golra Sharif</strong></div>
+  </div>
+  <p class="muted">View-only attendance history for all staff. Check-in, check-out, working hours and off-duty gaps are shown below.</p>
+  <div id="staffLoginBox"><form id="staffLoginForm"><div class="fields">
+   <div><label>Employee account</label><select id="staffLoginName"><option>Wasid Alam</option><option>Noor</option><option>Abbas</option><option>Azaan</option></select></div>
+   <div><label>Password</label><input id="staffLoginPassword" type="password" required placeholder="Enter your password"></div>
+  </div><div class="actions"><button class="primary" type="submit">Employee Login</button></div></form></div>
+  <div id="staffWorkBox" class="hidden"><div class="staff-card"><div class="staff-toolbar"><div><div class="muted">EMPLOYEE PORTAL</div><h3 id="staffWelcome" style="margin:4px 0"></h3></div><span class="staff-status">Authenticated session</span></div><p class="muted" id="staffDutyInfo" style="margin-bottom:0">Your attendance and shift details</p></div>
+  <div class="actions"><button class="primary" type="button" id="staffIn">Check In</button><button class="light" type="button" id="staffOut">Check Out</button><button class="light" type="button" id="staffLocate">Check My Location</button><button class="light" type="button" id="staffLogout">Logout</button></div><div class="staff-card"><h4 style="margin:0 0 8px">My attendance history</h4><div id="myAttendanceSummary" class="history-summary"></div><div class="tablewrap" id="myAttendanceTable"></div></div></div>
+  <p id="gpsMessage" class="muted">GPS status: not checked yet. Chrome mein Location permission Allow aur Precise location ON rakhein.</p>
+ </div>
+ <div class="panel"><h3 style="margin-top:0">Live staff status</h3><div class="tablewrap" id="staffStatusTable"></div></div>
+ <div class="panel">
+  <div class="staff-toolbar"><div><h3 style="margin:0">Complete Employee History</h3><p class="muted" style="margin:5px 0 0">All staff attendance records · Check-in, check-out, working hours and off-duty gap.</p></div><button class="light" type="button" id="exportAttendance">Export CSV</button></div>
+  <div class="fields" style="margin-top:12px"><div><label>Employee</label><select id="historyEmployee"><option value="all">All employees</option><option>Wasid Alam</option><option>Noor</option><option>Abbas</option><option>Azaan</option></select></div><div><label>Date</label><input id="historyDate" type="date"></div></div>
+  <div id="attendanceHistorySummary" class="history-summary"></div><div id="attendanceHistoryTable" class="tablewrap" style="margin-top:12px"></div>
+ </div>
+ <div class="panel">
+  <h3 style="margin-top:0">Employee Login History</h3>
+  <p class="muted">Login date and time are recorded automatically when an employee signs in. Times are shown in Pakistan Standard Time (PKT).</p>
+  <div id="employeeLoginHistoryTable" class="tablewrap"></div>
+ </div>
+ <div class="panel">
+  <h3 style="margin-top:0">Admin — Duty Management</h3>
+  <p class="muted">Only the admin section can edit duty schedules. Admin PIN and employee passwords remain device-local in this prototype.</p>
+  <div class="actions"><button class="light" id="adminUnlock">Unlock Admin</button><button class="light" id="adminLock">Lock Admin</button></div>
+  <div id="adminArea" class="hidden">
+   <h4>Employee account passwords</h4><p class="muted">Admin yahan employee ka local demo password set/reset kar sakta hai.</p>
+   <form id="accountForm"><div class="fields"><div><label>Employee</label><select id="accountName"><option>Wasid Alam</option><option>Noor</option><option>Abbas</option><option>Azaan</option></select></div><div><label>New password</label><input id="accountPassword" type="password" minlength="4" required placeholder="At least 4 characters"></div></div><div class="actions"><button class="light">Save employee password</button></div></form>
+   <form id="dutyForm"><div class="fields">
+    <div><label>Employee</label><select id="dutyName"><option>Wasid Alam</option><option>Noor</option><option>Abbas</option><option>Azaan</option></select></div>
+    <div><label>Position</label><select id="dutyPosition"><option>Staff</option><option>Pharmacist</option></select></div>
+    <div><label>Duty starts</label><input id="dutyStart" type="time" required></div>
+    <div><label>Duty ends</label><input id="dutyEnd" type="time" required></div>
+    <div class="wide"><label>Duty days</label><select id="dutyDays"><option value="all">Every day</option><option value="sat">Saturday only</option><option value="weekdays">Sunday to Friday</option></select></div>
+   </div><div class="actions"><button class="primary">Save duty schedule</button></div></form>
+   <div id="dutyTable" class="tablewrap" style="margin-top:12px"></div>
+   
+
+  </div>
+ </div>
+ <div class="warn">Security note: this browser version uses Firebase anonymous access for shared records. Before public use, configure Firebase Authentication with individual employee accounts and restrictive Firestore rules. GPS checks work only while the page is open; background tracking is not provided.</div>
+</section>
+
+<div class="warn">Records are stored locally and synced to Firebase when connected. Export CSV regularly for backup. Bank and EasyPaisa are not connected automatically.</div>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getDatabase, ref, set, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+const firebaseConfig = {
+ apiKey:"AIzaSyCyBBrmmj2H8UABQSkZI1WwPV2kq_89HQM",
+ authDomain:"family-pharmacy-82de0.firebaseapp.com",
+ databaseURL:"https://family-pharmacy-82de0-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId:"family-pharmacy-82de0",
+ storageBucket:"family-pharmacy-82de0.firebasestorage.app",
+ messagingSenderId:"27385431951",
+ appId:"1:27385431951:web:9ff919653526912087edfa",
+ measurementId:"G-GXM9639SPW"
+};
+const firebaseApp=initializeApp(firebaseConfig); const db=getDatabase(firebaseApp); const auth=getAuth(firebaseApp); let cloudReady=false; const pendingListeners=[]; const pendingWrites=new Map();
+function cloudStatus(message){const el=document.getElementById("cloudStatus");if(el)el.textContent=message;}
+function cloudError(err){cloudStatus("Cloud sync error: "+(err?.code||err?.message||String(err)));}
+function cloudWrite(id,value){
+ if(!cloudReady){pendingWrites.set(id,value);return;}
+ set(ref(db,"familyPharmacyShared/"+id),{value,updatedAt:serverTimestamp()})
+  .then(()=>cloudStatus("Cloud: connected — records synced"))
+  .catch(cloudError);
+}
+function cloudListen(id,apply,initialValue=[]){
+ const start=()=>onValue(ref(db,"familyPharmacyShared/"+id),snap=>{
+  if(!snap.exists()){cloudWrite(id,initialValue);return;}
+  const v=snap.val()?.value;
+  if(v!==undefined)apply(v);
+  cloudStatus("Cloud: connected — live sync active");
+ },cloudError);
+ if(cloudReady)start();else pendingListeners.push(start);
+}
+cloudStatus("Cloud: signing in…");
+signInAnonymously(auth).then(()=>{
+ cloudReady=true;
+ cloudStatus("Cloud: signed in — checking database…");
+ for(const start of pendingListeners)start();
+ pendingListeners.length=0;
+ for(const [id,value] of pendingWrites)cloudWrite(id,value);
+ pendingWrites.clear();
+}).catch(err=>{
+ const code=err?.code||"unknown";
+ cloudStatus("Cloud sign-in failed: "+code+" — "+(err?.message||"Enable Anonymous Authentication and check Realtime Database Rules."));
+});
+const $=x=>document.getElementById(x),key='owner_cash_shop_ledger_v1';let data=[];try{data=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+const lrKey='family_pharmacy_labor_room_v1',lrPayKey='family_pharmacy_labor_room_payments_v1';let lrData=[],lrPayments=[];try{lrData=JSON.parse(localStorage.getItem(lrKey)||'[]')}catch(e){}try{lrPayments=JSON.parse(localStorage.getItem(lrPayKey)||'[]')}catch(e){}
+const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+$('date').value=today();$('pick').value=today();$('hm').value=today().slice(0,7);$('lrPick').value=today();
+const fmt=n=>'Rs '+Number(n||0).toLocaleString('en-PK',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label={hand:'Cash handed to owner',ownerpay:'Owner paid someone / bill',drink:'Daily purchase',return:'Cash returned by owner',epin:'EasyPaisa received'};
+// Replace Android's unstyleable native entry-type popup with a touch-friendly 3D picker.
+(function(){
+ const select=$('type'); if(!select) return;
+ const icons={hand:'💵',ownerpay:'🧾',drink:'🛒',return:'↩️',epin:'📲'};
+ const wrap=document.createElement('div'); wrap.className='type-picker';
+ const trigger=document.createElement('button'); trigger.type='button'; trigger.className='type-picker-trigger'; trigger.setAttribute('aria-haspopup','listbox'); trigger.setAttribute('aria-expanded','false');
+ const menu=document.createElement('div'); menu.className='type-picker-menu'; menu.setAttribute('role','listbox');
+ Array.from(select.options).forEach(opt=>{const item=document.createElement('button');item.type='button';item.className='type-picker-option';item.dataset.value=opt.value;item.setAttribute('role','option');item.innerHTML='<span class="type-picker-icon">'+(icons[opt.value]||'📌')+'</span><span>'+opt.textContent+'</span>';item.addEventListener('click',()=>{select.value=opt.value;select.dispatchEvent(new Event('change',{bubbles:true}));sync();close();});menu.appendChild(item);});
+ select.style.display='none'; select.parentNode.insertBefore(wrap,select);wrap.append(trigger,menu);
+ function sync(){const opt=select.options[select.selectedIndex];trigger.textContent=(icons[select.value]||'📌')+'  '+(opt?opt.textContent:'Choose entry type')+'  ▾';menu.querySelectorAll('.type-picker-option').forEach(b=>{const yes=b.dataset.value===select.value;b.classList.toggle('selected',yes);b.setAttribute('aria-selected',String(yes));});}
+ function close(){wrap.classList.remove('open');trigger.setAttribute('aria-expanded','false')}
+ trigger.addEventListener('click',()=>{const open=!wrap.classList.contains('open');wrap.classList.toggle('open',open);trigger.setAttribute('aria-expanded',String(open));});
+ document.addEventListener('click',e=>{if(!wrap.contains(e.target))close();});
+ select.addEventListener('change',sync); $('form').addEventListener('reset',()=>setTimeout(sync,0)); sync();
+})();
+const total=(a,t)=>a.filter(x=>x.type===t).reduce((s,x)=>s+x.amount,0);
+const normMethod=x=>String(x.method||'Cash').toLowerCase().replace(/[\s_-]/g,'');
+const isEasyPaisa=x=>x.type==='epin'||normMethod(x)==='easypaisa';
+// Each transaction affects only the selected payment wallet. EasyPaisa payments never reduce cash balance.
+const ownerBalance=()=>data.filter(x=>!isEasyPaisa(x)&&normMethod(x)==='cash').reduce((sum,x)=>sum+(['hand','return'].includes(x.type)?Number(x.amount||0):x.type==='ownerpay'?-Number(x.amount||0):0),0);
+const easyPaisaReceived=arr=>arr.filter(x=>x.type==='epin'||(['hand','return'].includes(x.type)&&normMethod(x)==='easypaisa')).reduce((sum,x)=>sum+Number(x.amount||0),0);
+const easyPaisaBalance=arr=>easyPaisaReceived(arr)-arr.filter(x=>x.type==='ownerpay'&&normMethod(x)==='easypaisa').reduce((sum,x)=>sum+Number(x.amount||0),0);
+function rows(a,del=false){if(!a.length)return '<p class="muted">No entries yet.</p>';return '<table><thead><tr><th>Date</th><th>Entry</th><th>Details</th><th>Method</th><th>Amount</th>'+(del?'<th></th>':'')+'</tr></thead><tbody>'+a.slice().sort((x,y)=>y.date.localeCompare(x.date)||y.id-x.id).map(x=>`<tr><td>${esc(x.date)}</td><td>${label[x.type]}</td><td>${esc(x.details||'—')}${x.note?'<div class="muted">'+esc(x.note)+'</div>':''}</td><td>${esc(x.method||'Cash')}</td><td>${fmt(x.amount)}</td>${del?`<td><button class="light" data-delete="${x.id}">Delete</button></td>`:''}</tr>`).join('')+'</tbody></table>'}
+function render(){
+ $('balance').textContent=fmt(ownerBalance());$('handed').textContent=fmt(total(data,'hand'));$('spent').textContent=fmt(total(data,'ownerpay'));$('dailyPurchase').textContent=fmt(total(data.filter(x=>x.date===today()),'drink'));$('monthlyPurchase').textContent=fmt(total(data.filter(x=>x.date.startsWith(today().slice(0,7))),'drink'));
+ let d=data.filter(x=>x.date===today()),m=data.filter(x=>x.date.startsWith(today().slice(0,7)));
+ $('todaySpend').textContent=fmt(total(d,'ownerpay'));$('monthSpend').textContent=fmt(total(m,'ownerpay'));
+ $('cashPaid').textContent=fmt(data.filter(x=>x.type==='ownerpay'&&(x.method||'Cash')==='Cash').reduce((s,x)=>s+x.amount,0));
+ $('bankPaid').textContent=fmt(data.filter(x=>x.type==='ownerpay'&&x.method==='Bank').reduce((s,x)=>s+x.amount,0));
+ $('epPaid').textContent=fmt(data.filter(x=>x.type==='ownerpay'&&x.method==='EasyPaisa').reduce((s,x)=>s+x.amount,0));
+ $('epReceived').textContent=fmt(easyPaisaBalance(data));
+ $('recent').innerHTML=rows(data.slice().sort((a,b)=>b.id-a.id).slice(0,8));
+ let f=data.filter(x=>(!$('hm').value||x.date.startsWith($('hm').value))&&($('ht').value==='all'||x.type===$('ht').value));$('all').innerHTML=rows(f,true);
+ let p=$('period').value,v=$('pick').value,arr=data.filter(x=>p==='day'?x.date===v:x.date.startsWith(v.slice(0,7)));
+ $('rh').textContent=fmt(total(arr,'hand'));$('rp').textContent=fmt(total(arr,'ownerpay'));$('rr').textContent=fmt(total(arr,'return'));$('rd').textContent=fmt(total(arr,'drink'));$('rn').textContent=fmt(total(arr,'hand')+total(arr,'return')-total(arr,'ownerpay'));$('repEpIn').textContent=fmt(easyPaisaReceived(arr));$('rc').textContent=arr.length;$('reportTable').innerHTML=rows(arr);
+}
+// Keep Employee Login, Employee History and Admin Management in separate pages.
+const pageIds=['dash','entry','history','reports','laborAdd','laborReport','laborReceive','employeeLogin','employees','adminManagement'];
+const loginPanel=document.querySelector('#employees #staffLoginBox');
+const workPanel=document.querySelector('#employees #staffWorkBox');
+const gpsPanel=document.querySelector('#employees #gpsMessage');
+if(loginPanel)$('employeeLoginMount').appendChild(loginPanel);
+if(workPanel)$('employeeWorkMount').appendChild(workPanel);
+if(gpsPanel)$('employeeGpsMount').appendChild(gpsPanel);
+const adminPanel=[...document.querySelectorAll('#employees > .panel')].find(p=>p.querySelector('h3')?.textContent.includes('Admin — Duty Management'));
+if(adminPanel)$('adminManagementMount').appendChild(adminPanel);
+function showPage(id,activeTab=null){
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===activeTab));
+ pageIds.forEach(p=>$(p).classList.toggle('hidden',p!==id));
+ render();renderLabor();$(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ const target=b.dataset.page;
+ // Employee History is restricted to an administrator.
+ if(target==='employees'&&!adminUnlocked){$('adminUnlock').click();if(!adminUnlocked)return;}
+ showPage(target,b);
+});
+function openPage(id){showPage(id,document.querySelector('[data-page="'+id+'"]'));}
+$('topEmployeeLogin').onclick=()=>{openPage('employeeLogin');setTimeout(()=>$('staffLoginName').focus(),250);};
+$('topAdminLogin').onclick=()=>{
+ if(!adminUnlocked)$('adminUnlock').click();
+ if(adminUnlocked)openPage('adminManagement');
+};
+$('form').onsubmit=e=>{e.preventDefault();const amount=Number($('amount').value);const date=$('date').value;const details=$('supplier').value.trim();const method=$('method').value;if(!date||!(amount>0)){alert('Please enter a valid sale amount.');return;}data.push({id:Date.now(),date,type:$('type').value,amount,method,details,note:''});try{localStorage.setItem(key,JSON.stringify(data));cloudWrite('ledger',data);}catch(err){data.pop();alert('Could not save data in this browser. Please check browser storage settings.');return;}e.target.reset();$('date').value=today();alert('Entry saved successfully.');document.querySelector('[data-page="dash"]').click()};
+['hm','ht','period','pick'].forEach(id=>$(id).addEventListener('change',render));
+document.addEventListener('click',e=>{if(e.target.dataset.delete&&confirm('Delete this entry?')){data=data.filter(x=>String(x.id)!==e.target.dataset.delete);localStorage.setItem(key,JSON.stringify(data));cloudWrite('ledger',data);render()}});
+function exportRows(arr,name){let head=['Date','Entry type','Payment method','Sale Amount PKR','Note'];let csv=[head,...arr.map(x=>[x.date,label[x.type],x.method||'Cash',x.amount,x.note])].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let a=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('csv').onclick=()=>exportRows(data.filter(x=>(!$('hm').value||x.date.startsWith($('hm').value))&&($('ht').value==='all'||x.type===$('ht').value)),'owner-cash-history.csv');
+
+$('reportCsv').onclick=()=>{let p=$('period').value,v=$('pick').value;exportRows(data.filter(x=>p==='day'?x.date===v:x.date.startsWith(v.slice(0,7))),'owner-cash-report.csv')};
+
+
+const lrFmt=n=>'Rs '+Number(n||0).toLocaleString('en-PK',{maximumFractionDigits:2});
+const lrSum=(arr,k)=>arr.reduce((s,x)=>s+Number(x[k]||0),0);
+const lrCollected=id=>lrPayments.filter(x=>String(x.entryId)===String(id)).reduce((s,x)=>s+Number(x.amount||0),0);
+const lrDueFor=x=>Math.max(0,Number(x.amount||0)-Number(x.paid||0)-lrCollected(x.id));
+function lrRows(arr){
+ if(!arr.length)return '<p class="muted">No Labor Room entries found.</p>';
+ return '<table><thead><tr><th>Date</th><th>Medicine</th><th>Qty</th><th>Rate</th><th>Total</th><th>Initially paid</th><th>Later paid</th><th>Due</th><th>Method</th><th>Patient/details</th><th></th></tr></thead><tbody>'+
+ arr.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.medicine)}</td><td>${x.qty}</td><td>${lrFmt(x.rate)}</td><td>${lrFmt(x.amount)}</td><td>${lrFmt(x.paid)}</td><td>${lrFmt(lrCollected(x.id))}</td><td>${lrFmt(lrDueFor(x))}</td><td>${esc(x.method)}</td><td>${esc(x.details||'')}${x.note?'<div class="muted">'+esc(x.note)+'</div>':''}</td><td><button class="light" data-lrdelete="${x.id}">Delete</button></td></tr>`).join('')+'</tbody></table>';
+}
+function refreshLrPayOptions(){
+ const sel=$('lrPayEntry'),old=sel.value;
+ const outstanding=lrData.filter(x=>lrDueFor(x)>0);
+ sel.innerHTML=outstanding.length?outstanding.map(x=>`<option value="${x.id}">${esc(x.date)} — ${esc(x.medicine)} — ${esc(x.details||'Patient')} — Due ${lrFmt(lrDueFor(x))}</option>`).join(''):'<option value="">No unpaid balance</option>';
+ if(outstanding.some(x=>String(x.id)===old))sel.value=old;
+ const selected=outstanding.find(x=>String(x.id)===sel.value)||outstanding[0];
+ const due=selected?lrDueFor(selected):0;
+ $('lrPayAmount').max=selected?due:'';
+ // Auto-fill the selected patient's full outstanding balance; user can edit for a partial payment.
+ $('lrPayAmount').value=selected?Number(due.toFixed(2)):'';
+}
+function renderLabor(){
+ const total=lrSum(lrData,'amount');
+ const paid=lrSum(lrData,'paid')+lrSum(lrPayments,'amount');
+ const due=lrData.reduce((s,x)=>s+lrDueFor(x),0);
+ $('lrTotal').textContent=lrFmt(total);$('lrReceived').textContent=lrFmt(paid);$('lrDue').textContent=lrFmt(due);
+ const t=lrData.filter(x=>x.date===today()),m=lrData.filter(x=>x.date.startsWith(today().slice(0,7)));
+ $('lrToday').textContent=lrFmt(lrSum(t,'amount'));$('lrMonth').textContent=lrFmt(lrSum(m,'amount'));
+ const period=$('lrPeriod').value, val=$('lrPick').value;
+ const arr=lrData.filter(x=>period==='day'?x.date===val:x.date.startsWith(val.slice(0,7)));
+ $('lrReportTotal').textContent=lrFmt(lrSum(arr,'amount'));
+ $('lrReportPaid').textContent=lrFmt(arr.reduce((s,x)=>s+Number(x.paid||0)+lrCollected(x.id),0));
+ $('lrReportDue').textContent=lrFmt(arr.reduce((s,x)=>s+lrDueFor(x),0));
+ $('lrTable').innerHTML=lrRows(arr);
+ refreshLrPayOptions();
+ $('lrPaymentsTable').innerHTML=lrPayments.length?'<table><thead><tr><th>Date</th><th>Medicine / patient</th><th>Amount received</th><th>Method</th><th>Note</th><th></th></tr></thead><tbody>'+lrPayments.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(x=>{const e=lrData.find(z=>String(z.id)===String(x.entryId));return `<tr><td>${esc(x.date)}</td><td>${esc(e?e.medicine+' / '+(e.details||'Patient'):'Entry deleted')}</td><td>${lrFmt(x.amount)}</td><td>${esc(x.method)}</td><td>${esc(x.note||'')}</td><td><button class="light" data-lrpaydelete="${x.id}">Delete</button></td></tr>`}).join('')+'</tbody></table>':'<p class="muted">No later payments recorded.</p>';
+}
+function updateLrAmount(){ $('lrAmount').value=(Number($('lrQty').value||0)*Number($('lrRate').value||0)).toFixed(2); }
+$('lrQty').addEventListener('input',updateLrAmount);$('lrRate').addEventListener('input',updateLrAmount);
+$('lrForm').onsubmit=e=>{
+ e.preventDefault();
+ const amount=Number($('lrQty').value)*Number($('lrRate').value);
+ if(!amount||amount<0||!$('lrMedicine').value.trim()||!$('lrTaker').value.trim()){alert('Please enter medicine name, quantity, per unit amount and taken-by person.');return;}
+ lrData.push({id:Date.now(),date:today(),medicine:$('lrMedicine').value.trim(),qty:Number($('lrQty').value),rate:Number($('lrRate').value),amount,paid:0,method:'Unpaid',details:$('lrTaker').value.trim(),note:''});
+ try{localStorage.setItem(lrKey,JSON.stringify(lrData));cloudWrite('laborEntries',lrData);}catch(err){lrData.pop();alert('Could not save Labor Room entry in this browser.');return;}
+ e.target.reset();$('lrAmount').value='';alert('Labor Room entry saved.');renderLabor();
+};
+$('lrPayEntry').addEventListener('change',()=>{
+ const chosen=lrData.find(x=>String(x.id)===$('lrPayEntry').value);
+ const due=chosen?lrDueFor(chosen):0;
+ $('lrPayAmount').max=chosen?due:'';
+ $('lrPayAmount').value=chosen?String(Number(due.toFixed(2))):'';
+});
+$('lrPayEntry').addEventListener('input',()=>{
+ const chosen=lrData.find(x=>String(x.id)===$('lrPayEntry').value);
+ $('lrPayAmount').value=chosen?String(Number(lrDueFor(chosen).toFixed(2))):'';
+});
+$('lrPayForm').onsubmit=e=>{
+ e.preventDefault();
+ const entry=lrData.find(x=>String(x.id)===$('lrPayEntry').value);
+ const amount=Number($('lrPayAmount').value);
+ if(!entry){alert('There is no unpaid medicine entry selected.');return;}
+ if(!(amount>0)||amount>lrDueFor(entry)){alert('Payment amount must be greater than zero and cannot exceed the remaining balance.');return;}
+ lrPayments.push({id:Date.now(),entryId:entry.id,date:$('lrPayDate').value,amount,method:$('lrPayMethod').value,note:''});
+ try{localStorage.setItem(lrPayKey,JSON.stringify(lrPayments));cloudWrite('laborPayments',lrPayments);}catch(err){lrPayments.pop();alert('Could not save this payment.');return;}
+ e.target.reset();$('lrPayDate').value=today();alert('Payment received and unpaid balance reduced.');renderLabor();
+};
+['lrPeriod','lrPick'].forEach(id=>$(id).addEventListener('change',renderLabor));
+document.addEventListener('click',e=>{
+ if(e.target.dataset.lrdelete&&confirm('Delete this Labor Room medicine entry? Its linked payment records will also be deleted.')){
+  const id=e.target.dataset.lrdelete;lrData=lrData.filter(x=>String(x.id)!==id);lrPayments=lrPayments.filter(x=>String(x.entryId)!==id);
+  localStorage.setItem(lrKey,JSON.stringify(lrData));localStorage.setItem(lrPayKey,JSON.stringify(lrPayments));cloudWrite('laborEntries',lrData);cloudWrite('laborPayments',lrPayments);renderLabor();
+ }
+ if(e.target.dataset.lrpaydelete&&confirm('Delete this payment record? The unpaid balance will increase again.')){
+  lrPayments=lrPayments.filter(x=>String(x.id)!==e.target.dataset.lrpaydelete);localStorage.setItem(lrPayKey,JSON.stringify(lrPayments));cloudWrite('laborPayments',lrPayments);renderLabor();
+ }
+});
+$('lrCsv').onclick=()=>{
+ const p=$('lrPeriod').value,v=$('lrPick').value,arr=lrData.filter(x=>p==='day'?x.date===v:x.date.startsWith(v.slice(0,7)));
+ const head=['Date','Medicine','Quantity','Rate PKR','Total PKR','Initially paid PKR','Later paid PKR','Remaining PKR','Payment method','Details','Note'];
+ const csv=[head,...arr.map(x=>[x.date,x.medicine,x.qty,x.rate,x.amount,x.paid,lrCollected(x.id),lrDueFor(x),x.method,x.details,x.note])].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.href=u;a.download='labor-room-report.csv';a.click();URL.revokeObjectURL(u);
+};
+
+// Employee attendance prototype: browser-local only (not a multi-device service).
+const staffKey='family_pharmacy_staff_attendance_v1',dutyKey='family_pharmacy_staff_duties_v1',accountKey='family_pharmacy_employee_accounts_v1';
+const pharmacyPoint={lat:33.68905463,lon:72.97590281,radius:50};
+const defaultDuties=[
+ {name:'Wasid Alam',position:'Staff',start:'11:00',end:'23:00',days:'all'},
+ {name:'Noor',position:'Staff',start:'19:00',end:'07:00',days:'all'},
+ {name:'Abbas',position:'Pharmacist',start:'10:00',end:'16:00',days:'all'},
+ {name:'Azaan',position:'Staff',start:'17:00',end:'23:00',days:'sat'}
+];
+let staffRecords=[],duties=defaultDuties.slice(),adminUnlocked=false,loggedStaff=null,accounts={},loginHistory=[];
+const loginKey='family_pharmacy_employee_login_history_v1';
+try{loginHistory=JSON.parse(localStorage.getItem(loginKey)||'[]')}catch(e){loginHistory=[]}
+try{staffRecords=JSON.parse(localStorage.getItem(staffKey)||'[]')}catch(e){}
+try{duties=JSON.parse(localStorage.getItem(dutyKey)||'null')||defaultDuties.slice()}catch(e){duties=defaultDuties.slice()}
+try{accounts=JSON.parse(localStorage.getItem(accountKey)||'{}')}catch(e){accounts={}}
+// Realtime Firebase sync for shared business and attendance records.
+cloudListen('ledger',v=>{data=Array.isArray(v)?v:[];localStorage.setItem(key,JSON.stringify(data));render();},data);
+cloudListen('laborEntries',v=>{lrData=Array.isArray(v)?v:[];localStorage.setItem(lrKey,JSON.stringify(lrData));renderLabor();},lrData);
+cloudListen('laborPayments',v=>{lrPayments=Array.isArray(v)?v:[];localStorage.setItem(lrPayKey,JSON.stringify(lrPayments));renderLabor();},lrPayments);
+cloudListen('attendance',v=>{staffRecords=Array.isArray(v)?v:[];localStorage.setItem(staffKey,JSON.stringify(staffRecords));renderStaff();},staffRecords);
+cloudListen('duties',v=>{duties=Array.isArray(v)?v:defaultDuties.slice();localStorage.setItem(dutyKey,JSON.stringify(duties));renderStaff();},duties);
+cloudListen('employeeLogins',v=>{loginHistory=Array.isArray(v)?v:[];localStorage.setItem(loginKey,JSON.stringify(loginHistory));renderLoginHistory();},loginHistory);
+const saveStaff=()=>{localStorage.setItem(staffKey,JSON.stringify(staffRecords));cloudWrite('attendance',staffRecords)};
+const saveDuties=()=>{localStorage.setItem(dutyKey,JSON.stringify(duties));cloudWrite('duties',duties)};
+const saveLoginHistory=()=>{localStorage.setItem(loginKey,JSON.stringify(loginHistory));cloudWrite('employeeLogins',loginHistory);renderLoginHistory()};
+function renderLoginHistory(){const host=$('employeeLoginHistoryTable');if(!host)return;const rows=loginHistory.slice().sort((a,b)=>(b.at||'').localeCompare(a.at||''));host.innerHTML=rows.length?'<table><thead><tr><th>Employee</th><th>Login Date</th><th>Login Time (PKT)</th></tr></thead><tbody>'+rows.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.date)}</td><td>${esc(x.time)}</td></tr>`).join('')+'</tbody></table>':'<p class="muted">No employee logins recorded yet.</p>';}
+const staffNow=()=>new Date().toLocaleString();
+const staffStamp=()=>{const d=new Date();return {iso:d.toISOString(),date:d.toLocaleDateString(),time:d.toLocaleTimeString()};};
+function shiftDuration(a,b){if(!a||!b)return '—';const ms=new Date(b).getTime()-new Date(a).getTime();if(!Number.isFinite(ms)||ms<0)return '—';const mins=Math.floor(ms/60000);return Math.floor(mins/60)+'h '+(mins%60)+'m';}
+function renderMyAttendance(){const table=$('myAttendanceTable'),summary=$('myAttendanceSummary');if(!table||!summary||!loggedStaff)return;const r=staffRecords.find(x=>x.name===loggedStaff),items=(r?.history||[]).slice().sort((a,b)=>(b.inAt||'').localeCompare(a.inAt||''));const completed=items.filter(x=>x.outAt);const total=completed.reduce((m,x)=>{const v=String(x.duration||'').match(/(\\d+)h\\s+(\\d+)m/);return m+(v?Number(v[1])*60+Number(v[2]):0)},0);summary.innerHTML=`<div><small class="muted">Total shifts</small><strong>${items.length}</strong></div><div><small class="muted">Completed shifts</small><strong>${completed.length}</strong></div><div><small class="muted">Hours worked</small><strong>${Math.floor(total/60)}h ${total%60}m</strong></div>`;table.innerHTML=items.length?'<table><thead><tr><th>Date</th><th>Duty In</th><th>Duty Out</th><th>Hours</th><th>Status</th></tr></thead><tbody>'+items.map(h=>`<tr><td>${esc(h.date||'—')}</td><td>${esc(h.inTime||'—')}</td><td>${esc(h.outTime||'—')}</td><td>${esc(h.duration||'—')}</td><td>${h.outAt?'<span class="green">Completed</span>':'<span style="color:#a66b00">In progress</span>'}</td></tr>`).join('')+'</tbody></table>':'<p class="muted">No attendance records yet. Your completed shifts will appear here.</p>';const d=duties.find(x=>x.name===loggedStaff);$('staffDutyInfo').textContent=d?`${d.position} · ${d.start}–${d.end} · ${d.days==='sat'?'Saturday only':d.days==='weekdays'?'Sunday to Friday':'Every day'}`:'Duty schedule not assigned';}
+function renderAttendanceHistory(){const host=$('attendanceHistoryTable');if(!host)return;const who=$('historyEmployee')?.value||'all',day=$('historyDate')?.value||'';const rows=[];staffRecords.forEach(r=>(r.history||[]).forEach(h=>{if((who==='all'||r.name===who)&&(!day||h.dateKey===day))rows.push({name:r.name,...h});}));rows.sort((a,b)=>(b.inAt||'').localeCompare(a.inAt||''));let total=0,complete=0;rows.forEach(h=>{if(h.outAt){complete++;const m=String(h.duration||'').match(/(\d+)h\s+(\d+)m/);if(m)total+=Number(m[1])*60+Number(m[2]);}});const sum=$('attendanceHistorySummary');if(sum)sum.innerHTML=`<div><small class="muted">Total shifts</small><strong>${rows.length}</strong></div><div><small class="muted">Completed shifts</small><strong>${complete}</strong></div><div><small class="muted">Total hours worked</small><strong>${Math.floor(total/60)}h ${total%60}m</strong></div>`;const gaps=rows.map(h=>{const previous=staffRecords.find(r=>r.name===h.name)?.history||[];const prior=previous.filter(x=>x.outAt&&x.outAt<h.inAt).sort((a,b)=>b.outAt.localeCompare(a.outAt))[0];return prior?shiftDuration(prior.outAt,h.inAt):'—';});host.innerHTML=rows.length?'<table><thead><tr><th>Employee</th><th>Date</th><th>Time In</th><th>Time Out</th><th>Hours Worked</th><th>Off-duty Gap*</th><th>Record</th></tr></thead><tbody>'+rows.map((h,i)=>`<tr><td>${esc(h.name)}</td><td>${esc(h.date||'—')}</td><td>${esc(h.inTime||'—')}</td><td>${esc(h.outTime||'Still on duty')}</td><td>${esc(h.duration||'In progress')}</td><td>${esc(gaps[i])}</td><td>${h.outAt?'<span class="green">Completed</span>':'<span style="color:#a66b00">On duty</span>'}</td></tr>`).join('')+'</tbody></table><p class="muted" style="font-size:11px">* Off-duty gap is the time between the employee’s previous check-out and this check-in. It is not an automatically verified absence.</p>':'<p class="muted">No attendance history found for this filter.</p>';}
+
+function distanceMetres(lat,lon){const R=6371000,toRad=v=>v*Math.PI/180,dLat=toRad(lat-pharmacyPoint.lat),dLon=toRad(lon-pharmacyPoint.lon);const a=Math.sin(dLat/2)**2+Math.cos(toRad(pharmacyPoint.lat))*Math.cos(toRad(lat))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(a));}
+function getPosition(){return new Promise((resolve,reject)=>{if(!navigator.geolocation)return reject(new Error('This browser does not support GPS.'));navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,timeout:15000,maximumAge:5000});});}
+function statusText(r){if(!r||!r.checkedIn)return '<span class="red">Not checked in</span>';return r.outside?'<span style="color:#b77908">Position Left</span>':'<span class="green">Present</span>';}
+function renderStaff(){const names=['Wasid Alam','Noor','Abbas','Azaan'];renderLoginHistory();$('staffStatusTable').innerHTML='<table><thead><tr><th>Employee</th><th>Position</th><th>Status</th><th>Last update</th></tr></thead><tbody>'+names.map(n=>{const d=duties.find(x=>x.name===n)||{},r=staffRecords.find(x=>x.name===n);return `<tr><td>${esc(n)}</td><td>${esc(d.position||'Staff')}</td><td>${statusText(r)}</td><td>${esc(r?.updated||'—')}</td></tr>`}).join('')+'</tbody></table>';renderAttendanceHistory();if(adminUnlocked){renderDuties();}if(loggedStaff)renderMyAttendance();}
+function renderDuties(){$('dutyTable').innerHTML='<table><thead><tr><th>Name</th><th>Position</th><th>Time</th><th>Days</th></tr></thead><tbody>'+duties.map(d=>`<tr><td>${esc(d.name)}</td><td>${esc(d.position)}</td><td>${esc(d.start)}–${esc(d.end)}</td><td>${d.days==='sat'?'Saturday only':d.days==='weekdays'?'Sun–Fri':'Every day'}</td></tr>`).join('')+'</tbody></table>';}
+async function checkStaffLocation(){if(!loggedStaff){$('gpsMessage').textContent='Please login first.';return;}const n=loggedStaff;try{const pos=await getPosition();if(pos.coords.accuracy>100){$('gpsMessage').textContent='GPS accuracy is too low. Please retry outdoors or enable precise location.';return;}const dist=distanceMetres(pos.coords.latitude,pos.coords.longitude),r=staffRecords.find(x=>x.name===n);$('gpsMessage').textContent=`GPS distance from pharmacy: ${Math.round(dist)} metres. `+(dist<=50?'Inside 50 m zone.':'Outside 50 m zone.');if(r&&r.checkedIn){r.outside=dist>50;r.updated=staffNow();saveStaff();renderStaff();}}catch(err){$('gpsMessage').textContent='GPS unavailable: '+(err.message||'Please allow location permission.');}}
+$('staffIn').onclick=async()=>{if(!loggedStaff)return;const n=loggedStaff;try{const pos=await getPosition();if(pos.coords.accuracy>100){$('gpsMessage').textContent='GPS accuracy is too low. Please enable precise location and retry.';return;}const dist=distanceMetres(pos.coords.latitude,pos.coords.longitude);if(dist>50){$('gpsMessage').textContent=`Check-in blocked: you are ${Math.round(dist)} m from the pharmacy; required radius is 50 m.`;return;}let r=staffRecords.find(x=>x.name===n);if(!r){r={name:n,history:[]};staffRecords.push(r);}if(r.checkedIn){$('gpsMessage').textContent='You are already checked in.';return;}if(!Array.isArray(r.history))r.history=[];const t=staffStamp();r.history.push({dateKey:new Date().toLocaleDateString('en-CA'),date:t.date,inAt:t.iso,inTime:t.time,outAt:'',outTime:'',duration:''});r.checkedIn=true;r.outside=false;r.checkIn=staffNow();r.updated=r.checkIn;saveStaff();$('gpsMessage').textContent='Checked in successfully inside the 50 m zone. Duty In saved.';renderStaff();}catch(err){let msg=err?.message||String(err);if(err?.code===1)msg='Location permission denied. Chrome site settings mein Location Allow karein.';else if(err?.code===2)msg='GPS location unavailable. Location/GPS on karein aur dobara try karein.';else if(err?.code===3)msg='GPS timeout. Khuli jagah par dobara try karein.';$('gpsMessage').textContent='Check-in failed: '+msg;}};
+$('staffOut').onclick=()=>{if(!loggedStaff)return;const n=loggedStaff,r=staffRecords.find(x=>x.name===n);if(!r||!r.checkedIn){alert('This employee is not checked in.');return;}const t=staffStamp();const h=(r.history||[]).slice().reverse().find(x=>!x.outAt);if(h){h.outAt=t.iso;h.outTime=t.time;h.duration=shiftDuration(h.inAt,h.outAt);}r.checkedIn=false;r.outside=false;r.checkOut=staffNow();r.updated=r.checkOut;saveStaff();$('gpsMessage').textContent='Checked out successfully. Duty Out and total hours saved.';renderStaff();};
+$('staffLocate').onclick=checkStaffLocation;
+$('staffLoginForm').onsubmit=e=>{e.preventDefault();const n=$('staffLoginName').value,pw=$('staffLoginPassword').value;if(!accounts[n]){alert('Employee account is not configured yet. Please contact the pharmacy manager.');return;}if(accounts[n]!==pw){alert('Incorrect password.');return;}const now=new Date(),fmt=(opts)=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',...opts}).format(now);loginHistory.push({id:now.getTime()+'-'+Math.random().toString(36).slice(2,8),name:n,at:now.toISOString(),date:fmt({day:'2-digit',month:'2-digit',year:'numeric'}),time:fmt({hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})});saveLoginHistory();loggedStaff=n;$('staffLoginBox').classList.add('hidden');$('staffWorkBox').classList.remove('hidden');$('staffWelcome').textContent=n;$('staffLoginPassword').value='';renderMyAttendance();$('gpsMessage').textContent='Login successful. Automatic login time saved: '+fmt({day:'2-digit',month:'short',year:'numeric'})+' '+fmt({hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+' PKT.';};
+$('staffLogout').onclick=()=>{loggedStaff=null;$('staffWorkBox').classList.add('hidden');$('staffLoginBox').classList.remove('hidden');$('myAttendanceSummary').innerHTML='';$('myAttendanceTable').innerHTML='';$('gpsMessage').textContent='Logged out.';};
+$('accountForm').onsubmit=e=>{e.preventDefault();if(!adminUnlocked){alert('Admin access required.');return;}const n=$('accountName').value,pw=$('accountPassword').value;if(pw.length<4){alert('Password must be at least 4 characters.');return;}accounts[n]=pw;localStorage.setItem(accountKey,JSON.stringify(accounts));$('accountPassword').value='';alert('Local demo password saved for '+n+'.');};
+$('adminUnlock').onclick=()=>{const pin=prompt('Enter admin PIN (local demo only):');if(pin===null)return;let saved=localStorage.getItem('family_pharmacy_admin_pin');if(!saved){if(pin.length<4){alert('Set a PIN with at least 4 characters.');return;}localStorage.setItem('family_pharmacy_admin_pin',pin);saved=pin;alert('Admin PIN created on this device.');}if(pin===saved){adminUnlocked=true;$('adminArea').classList.remove('hidden');renderDuties();}else alert('Incorrect admin PIN.');};
+$('historyEmployee').onchange=renderAttendanceHistory;$('historyDate').onchange=renderAttendanceHistory;
+$('exportAttendance').onclick=()=>{const rows=[['Employee','Date','Check In','Check Out','Hours Worked','Off-duty Gap']];const who=$('historyEmployee').value,day=$('historyDate').value;staffRecords.forEach(r=>(r.history||[]).forEach(h=>{if((who==='all'||r.name===who)&&(!day||h.dateKey===day)){const prior=(r.history||[]).filter(x=>x.outAt&&x.outAt<h.inAt).sort((a,b)=>b.outAt.localeCompare(a.outAt))[0];rows.push([r.name,h.date||'',h.inTime||'',h.outTime||'',h.duration||'In progress',prior?shiftDuration(prior.outAt,h.inAt):'—']);}}));const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='employee-attendance-history.csv';a.click();URL.revokeObjectURL(a.href);};
+$('adminLock').onclick=()=>{adminUnlocked=false;$('adminArea').classList.add('hidden');if(!$('employees').classList.contains('hidden')||!$('adminManagement').classList.contains('hidden'))openPage('dash');};
+$('dutyName').onchange=()=>{const d=duties.find(x=>x.name===$('dutyName').value);if(d){$('dutyPosition').value=d.position;$('dutyStart').value=d.start;$('dutyEnd').value=d.end;$('dutyDays').value=d.days;}};
+$('dutyForm').onsubmit=e=>{e.preventDefault();if(!adminUnlocked){alert('Admin access required.');return;}const d={name:$('dutyName').value,position:$('dutyPosition').value,start:$('dutyStart').value,end:$('dutyEnd').value,days:$('dutyDays').value};const i=duties.findIndex(x=>x.name===d.name);if(i>=0)duties[i]=d;else duties.push(d);saveDuties();renderStaff();alert('Duty schedule saved on this device.');};
+renderStaff();renderLoginHistory();$('dutyName').dispatchEvent(new Event('change'));
+// While this page remains open, periodically re-check GPS for checked-in staff on this device.
+setInterval(()=>{if(loggedStaff){const active=staffRecords.find(x=>x.name===loggedStaff&&x.checkedIn);if(active)checkStaffLocation();}},30000);
+$('lrPick').value=today();$('lrPayDate').value=today();
+render();renderLabor();
+
+
+</script></body></html>
